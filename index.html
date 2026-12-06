@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free online calculators, converters, text utilities and developer tools by DB & DS ENTERPRISES.">
+<title>DB & DS ENTERPRISES | Free Online Tools</title>
+<style>
+:root{--navy:#081a33;--navy2:#102b4e;--gold:#d8ad55;--bg:#f3f6fb;--ink:#182538;--muted:#68778b;--line:#dfe6ef;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;padding:24px max(18px,calc((100% - 1180px)/2));border-bottom:4px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border:2px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:900}
+h1{font-size:clamp(20px,4vw,30px);margin:0}.tag{color:#d9e2ef;font-size:13px;margin:5px 0 0}
+main{max-width:1180px;margin:24px auto;padding:0 16px}.hero{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 8px 24px #102b4e0a}
+.hero h2{margin:0 0 8px;color:var(--navy)}.hero p{margin:0;color:var(--muted);line-height:1.55}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.controls input,.controls select{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit;min-width:180px;flex:1}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:18px}.sidebar,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:16px}
+.sidebar h3{margin:0 0 12px;color:var(--navy)}.cat{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:9px;color:#40516a;font:inherit;cursor:pointer}.cat.active,.cat:hover{background:#eef3fa;color:var(--navy);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.tool{border:1px solid var(--line);background:#fff;border-radius:13px;padding:15px;text-align:left;cursor:pointer;transition:.15s}.tool:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 7px 18px #102b4e12}.tool b{display:block;color:var(--navy);margin:0 0 6px}.tool small{color:var(--muted);line-height:1.4}
+.panel{min-height:380px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}.panel h2{font-size:21px;margin:0;color:var(--navy)}button,.btn{background:var(--navy);color:white;border:0;padding:11px 15px;border-radius:9px;cursor:pointer;font:inherit}.btn.gold{background:var(--gold);color:var(--navy);font-weight:700}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;color:#526176;font-weight:650}.field input,.field select,.field textarea,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}.field textarea,textarea{min-height:125px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.output{white-space:pre-wrap;background:#f3f6fb;border:1px solid var(--line);padding:14px;border-radius:10px;margin-top:14px;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:13px}.hidden{display:none}footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{display:flex;overflow:auto;gap:5px;padding:9px}.sidebar h3{display:none}.cat{white-space:nowrap;width:auto}.panel{padding:13px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">DB</div><div><h1>DB &amp; DS ENTERPRISES</h1><div class="tag">Free Online Tools • Simple • Fast • Mobile Friendly</div></div></div></header>
+<main>
+<section class="hero"><h2>All-in-One Free Tools Hub</h2><p>Useful calculators, text utilities, converters and developer tools — free to use. Choose a tool below to get started. Most tools work directly in your browser.</p></section>
+<div class="controls"><input id="search" placeholder="Search tools..." aria-label="Search tools"><select id="category"><option value="All">All categories</option></select></div>
+<div class="layout"><aside class="sidebar"><h3>Categories</h3><div id="cats"></div></aside>
+<section class="panel"><div id="directory"><div class="cards" id="cards"></div></div>
+<div id="workspace" class="hidden"><div class="panel-head"><h2 id="toolTitle"></h2><button class="btn gold" id="back">← All tools</button></div><div id="toolForm"></div><div id="result" class="output hidden" aria-live="polite"></div><div class="muted" id="toolNote"></div></div>
+</section></div></main>
+<footer>© 2026 DB &amp; DS ENTERPRISES • Free Online Tools</footer>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tools=[
+['Duplicate Sentence Checker','Text Tools','Find repeated sentences in text.','text'],
+['Byte Converter','Converters','Convert bytes, KB, MB, GB and TB.','byte'],
+['Lorem Text Generator','Text Tools','Generate placeholder paragraphs.','lorem'],
+['Bank IFSC Code Checker','Finance Tools','Look up Indian bank details by IFSC.','ifsc'],
+['Word & Character Counter','Text Tools','Count words, characters, sentences and reading time.','counter'],
+['Strong Password Generator','Security Tools','Create a random strong password.','password'],
+['Age Calculator','Calculators','Calculate age from date of birth.','age'],
+['Text to Slug','Text Tools','Convert text into URL-friendly slugs.','slug'],
+['Random Word Generator','Text Tools','Generate random words from a list.','randomword'],
+['Break Line Removal','Text Tools','Remove line breaks from text.','breaks'],
+['Sales Tax Calculator','Finance Tools','Calculate tax amount and total.','tax'],
+['Loan Calculator','Finance Tools','Estimate EMI, interest and total repayment.','loan'],
+['GST Calculator','Accounting Tools','Calculate GST inclusive or exclusive amounts.','gst'],
+['Currency Converter','Converters','Convert currencies using live rates when available.','currency'],
+['Margin Calculator','Finance Tools','Calculate profit margin and markup.','margin'],
+['Compound Annual Growth Rate','Finance Tools','Calculate CAGR from start and end values.','cagr'],
+['Dividend Calculator','Finance Tools','Estimate annual dividend income.','dividend'],
+['Equity Calculator','Finance Tools','Estimate ownership percentage and share value.','equity'],
+['Discounted Cash Flow Calculator','Finance Tools','Estimate present value of future cash flows.','dcf'],
+['PayPal Fee Calculator','Finance Tools','Estimate PayPal fees with editable fee rates.','paypal'],
+['Number to Roman Converter','Converters','Convert whole numbers to Roman numerals.','roman'],
+['HEX to RGB Converter','Converters','Convert HEX and RGB colors with picker.','color'],
+['Text to Binary Converter','Converters','Encode text into binary and decode binary.','binary'],
+['CSV to JSON Converter','Developer Tools','Convert CSV data into JSON.','csv'],
+['IP Lookup','Developer Tools','View public IP and approximate network location.','ip'],
+['Domain IP Checker','Developer Tools','Resolve a domain using a public DNS-over-HTTPS service.','domainip'],
+['Duplicate Word Checker','Text Tools','Find repeated words in text.','dupword'],
+['Microphone Test','Device Tools','Check microphone access and input level.','mic'],
+['Domain Age Checker','Developer Tools','Check domain registration age where RDAP data is available.','domainage'],
+['Speed Converter','Converters','Convert speed units.','speed'],
+['Power Converter','Converters','Convert power units.','power'],
+['QR Code Decoder','Device Tools','Decode a QR code from an uploaded image.','qr']
+];
+const cats=['All',...new Set(tools.map(t=>t[1]))];let active='All';
+cats.forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;$('#category').append(o);let b=document.createElement('button');b.className='cat'+(c==='All'?' active':'');b.textContent=c;b.onclick=()=>{active=c;$('#category').value=c;render()};$('#cats').append(b)});
+function render(){let q=$('#search').value.toLowerCase(),c=$('#category').value;$('#cards').innerHTML='';tools.forEach(t=>{if((c==='All'||t[1]===c)&&t[0].toLowerCase().includes(q)){let b=document.createElement('button');b.className='tool';b.innerHTML=`<b>${esc(t[0])}</b><small>${esc(t[2])}</small>`;b.onclick=()=>openTool(t);$('#cards').append(b)}});document.querySelectorAll('.cat').forEach(b=>b.classList.toggle('active',b.textContent===c));}
+$('#search').oninput=render;$('#category').onchange=render;render();
+function field(label,id,type='text',value='',placeholder=''){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" value="${value}" placeholder="${placeholder}"></div>`}
+function area(label,id,placeholder='Paste or type here...'){return `<div class="field" style="grid-column:1/-1"><label for="${id}">${label}</label><textarea id="${id}" placeholder="${placeholder}"></textarea></div>`}
+function select(label,id,opts){return `<div class="field"><label>${label}</label><select id="${id}">${opts.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></div>`}
+function form(fields,button='Calculate'){return `<div class="fields">${fields}</div><div class="actions"><button id="run">${button}</button><button class="btn gold" id="clear">Clear</button></div>`}
+function show(s){$('#result').textContent=s;$('#result').classList.remove('hidden')}
+function val(id){return $('#'+id).value}
+function num(id){return Number(val(id))}
+function openTool(t){$('#directory').classList.add('hidden');$('#workspace').classList.remove('hidden');$('#toolTitle').textContent=t[0];$('#result').classList.add('hidden');$('#toolNote').textContent='';let f='',note='';
+const textTool=()=>form([area('Your text','txt')],'Process');
+switch(t[3]){
+case'text':case'counter':case'slug':case'randomword':case'breaks':case'dupword':case'byte':case'lorem':case'binary':case'roman':case'csv': f=textTool();break;
+case'password':f=form([field('Password length','len','number','18'),`<div class="field"><label><input type="checkbox" id="upper" checked> Uppercase</label><label><input type="checkbox" id="lower" checked> Lowercase</label><label><input type="checkbox" id="digits" checked> Numbers</label><label><input type="checkbox" id="symbols" checked> Symbols</label></div>`],'Generate password');break;
+case'age':f=form([field('Date of birth','dob','date')]);break;
+case'tax':case'gst':f=form([field('Amount (₹)','amount','number','1000'),field('Tax rate (%)','rate','number','18'),select('Calculation','mode',[['exclusive','Add tax to amount'],['inclusive','Tax included in amount']])]);break;
+case'loan':f=form([field('Loan amount (₹)','principal','number','100000'),field('Annual interest rate (%)','interest','number','10'),field('Loan tenure (years)','years','number','5')]);break;
+case'margin':f=form([field('Selling price','sell','number','150'),field('Cost price','cost','number','100')]);break;
+case'cagr':f=form([field('Beginning value','begin','number','10000'),field('Ending value','end','number','20000'),field('Number of years','period','number','5')]);break;
+case'dividend':f=form([field('Shares owned','shares','number','100'),field('Dividend per share (₹)','dps','number','5'),field('Share price (₹)','price','number','100')]);break;
+case'equity':f=form([field('Your investment','invest','number','100000'),field('Total company valuation','valuation','number','1000000'),field('Total shares (optional)','shares','number','10000')]);break;
+case'dcf':f=form([field('Annual cash flow (₹)','cash','number','100000'),field('Discount rate (%)','discount','number','10'),field('Growth rate (%)','growth','number','3'),field('Years','years','number','5')]);note='Simplified constant-growth projection; not an investment recommendation.';break;
+case'paypal':f=form([field('Transaction amount','amount','number','100'),field('Fee percentage (%)','rate','number','3.49'),field('Fixed fee','fixed','number','0.49')]);break;
+case'color':f=form([field('HEX color','hex','text','#D8AD55'),`<div class="field"><label>Color picker</label><input type="color" id="picker" value="#d8ad55"></div>`]);break;
+case'speed':f=form([field('Value','amount','number','60'),select('From','from',[['kmh','km/h'],['mph','mph'],['ms','m/s'],['knot','knots']]),select('To','to',[['mph','mph'],['kmh','km/h'],['ms','m/s'],['knot','knots']])]);break;
+case'power':f=form([field('Value','amount','number','1'),select('From','from',[['w','W'],['kw','kW'],['hp','hp'],['mw','MW']]),select('To','to',[['kw','kW'],['w','W'],['hp','hp'],['mw','MW']])]);break;
+case'currency':f=form([field('Amount','amount','number','100'),field('From currency','from','text','USD'),field('To currency','to','text','INR')]);note='Uses a public exchange-rate endpoint. Rates may be unavailable; verify before financial transactions.';break;
+case'ifsc':f=form([field('IFSC code','ifsc','text','','e.g. SBIN0000001')]);note='Requires internet access to query a public IFSC data service.';break;
+case'ip':f=`<div class="actions"><button id="run">Find my public IP</button></div>`;break;
+case'domainip':case'domainage':f=form([field('Domain name','domain','text','','example.com')], 'Check domain');note='Requires internet access. Some domains or registries may not return complete data.';break;
+case'mic':f=`<div class="actions"><button id="run">Start microphone test</button><button class="btn gold" id="stop">Stop</button></div><div id="meter" class="output">Microphone not started.</div>`;note='Your browser will ask for microphone permission. Audio is measured locally and is not recorded.';break;
+case'qr':f=`<div class="fields"><div class="field"><label>Upload QR image</label><input id="qrfile" type="file" accept="image/*"></div></div><div class="actions"><button id="run">Decode QR</button></div>`;note='QR decoding runs in your browser using a free library loaded from CDN.';break;
+}
+$('#toolForm').innerHTML=f;$('#toolNote').textContent=note;
+$('#back').onclick=()=>{$('#workspace').classList.add('hidden');$('#directory').classList.remove('hidden')};
+let micStream=null,raf=null;
+$('#clear')?.addEventListener('click',()=>{ $('#toolForm').querySelectorAll('input,textarea').forEach(x=>{if(x.type==='checkbox')x.checked=true;else x.value=''});$('#result').classList.add('hidden')});
+$('#run')?.addEventListener('click',async()=>{
+try{
+let s='',txt=$('#txt')?.value||'';
+switch(t[3]){
+case'text':{let a=txt.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean),seen=new Set(),dups=[];a.forEach(x=>{let k=x.toLowerCase();if(seen.has(k)&&!dups.includes(x))dups.push(x);seen.add(k)});s=dups.length?'Repeated sentences:\n'+dups.join('\n'):'No duplicate sentences found.';break}
+case'counter':{let words=txt.trim()?txt.trim().split(/\s+/).length:0;s=`Words: ${words}\nCharacters (with spaces): ${txt.length}\nCharacters (without spaces): ${txt.replace(/\s/g,'').length}\nSentences: ${(txt.match(/[.!?]+/g)||[]).length}\nParagraphs: ${txt.trim()?txt.trim().split(/\n\s*\n/).length:0}\nEstimated reading time: ${Math.ceil(words/200)} minute(s)`;break}
+case'slug':s=txt.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');break;
+case'randomword':{let a=txt.split(/[\s,;]+/).filter(Boolean);s=a.length?Array.from({length:10},()=>a[Math.floor(Math.random()*a.length)]).join('\n'):'Enter a list of words first.';break}
+case'breaks':s=txt.replace(/\s*\n+\s*/g,' ');break;
+case'dupword':{let a=txt.toLowerCase().match(/\b[\w']+\b/g)||[],m={};a.forEach(w=>m[w]=(m[w]||0)+1);s=Object.entries(m).filter(x=>x[1]>1).map(x=>`${x[0]} — ${x[1]} times`).join('\n')||'No duplicate words found.';break}
+case'byte':{let n=Number(txt),u=['Bytes','KB','MB','GB','TB'];if(!Number.isFinite(n)||n<0)throw Error('Enter a non-negative number of bytes.');let i=0;while(n>=1024&&i<4){n/=1024;i++}s=`${n.toFixed(4)} ${u[i]}`;break}
+case'lorem':{let n=Math.min(20,Math.max(1,Number(txt)||3)),p='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.';s=Array.from({length:n},()=>p).join('\n\n');break}
+case'binary':s=/^[01\s]+$/.test(txt.trim())&&txt.trim()?txt.trim().split(/\s+/).map(b=>String.fromCharCode(parseInt(b,2))).join(''):Array.from(new TextEncoder().encode(txt)).map(b=>b.toString(2).padStart(8,'0')).join(' ');break;
+case'roman':{let n=Number(txt);if(!Number.isInteger(n)||n<1||n>3999)throw Error('Enter a whole number from 1 to 3999.');let vals=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];s='';vals.forEach(([v,r])=>{while(n>=v){s+=r;n-=v}});break}
+case'csv':{let rows=txt.trim().split(/\r?\n/).map(line=>line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(x=>x.replace(/^"|"$/g,'').replace(/""/g,'"')));let h=rows.shift();s=JSON.stringify(rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??'']))),null,2);break}
+case'password':{let chars='';if($('#upper').checked)chars+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';if($('#lower').checked)chars+='abcdefghijklmnopqrstuvwxyz';if($('#digits').checked)chars+='0123456789';if($('#symbols').checked)chars+='!@#$%^&*()-_=+[]{}';let n=Math.min(128,Math.max(4,num('len')));if(!chars)throw Error('Select at least one character set.');let a=new Uint32Array(n);crypto.getRandomValues(a);s=Array.from(a,x=>chars[x%chars.length]).join('');break}
+case'age':{let d=new Date(val('dob')+'T00:00:00'),now=new Date();if(!val('dob')||d>now)throw Error('Enter a valid past date.');let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),days=now.getDate()-d.getDate();if(days<0){m--;days+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}s=`Age: ${y} years, ${m} months, ${days} days`;break}
+case'tax':case'gst':{let a=num('amount'),r=num('rate')/100;if(a<0||r<0)throw Error('Enter non-negative values.');let base=val('mode')==='inclusive'?a/(1+r):a,tax=val('mode')==='inclusive'?a-base:a*r,total=base+tax;s=`Base amount: ₹${base.toFixed(2)}\nTax: ₹${tax.toFixed(2)}\nTotal: ₹${total.toFixed(2)}`;break}
+case'loan':{let p=num('principal'),r=num('interest')/1200,n=num('years')*12;if(p<=0||n<=0||r<0)throw Error('Enter valid positive loan and tenure values.');let emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);s=`Monthly EMI: ₹${emi.toFixed(2)}\nTotal payment: ₹${(emi*n).toFixed(2)}\nTotal interest: ₹${(emi*n-p).toFixed(2)}`;break}
+case'margin':{let sp=num('sell'),cp=num('cost');if(sp<=0||cp<0)throw Error('Enter valid prices.');s=`Profit: ${ (sp-cp).toFixed(2)}\nProfit margin: ${((sp-cp)/sp*100).toFixed(2)}%\nMarkup on cost: ${((sp-cp)/cp*100||0).toFixed(2)}%`;break}
+case'cagr':{let a=num('begin'),b=num('end'),n=num('period');if(a<=0||b<0||n<=0)throw Error('Beginning value and years must be positive.');s=`CAGR: ${((Math.pow(b/a,1/n)-1)*100).toFixed(2)}%`;break}
+case'dividend':{let sh=num('shares'),d=num('dps'),p=num('price');s=`Annual dividend income: ₹${(sh*d).toFixed(2)}\nDividend yield: ${p>0?(d/p*100).toFixed(2)+'%':'Not available'}`;break}
+case'equity':{let i=num('invest'),v=num('valuation'),sh=num('shares');if(v<=0)throw Error('Valuation must be greater than zero.');s=`Estimated ownership: ${(i/v*100).toFixed(2)}%${sh>0?'\nEquivalent shares: '+(i/v*sh).toFixed(2):''}`;break}
+case'dcf':{let cf=num('cash'),r=num('discount')/100,g=num('growth')/100,n=Math.min(50,num('years'));if(n<1||r<=g)throw Error('Discount rate must be greater than growth rate; years must be positive.');let pv=0;for(let i=1;i<=n;i++)pv+=cf*Math.pow(1+g,i-1)/Math.pow(1+r,i);let tv=cf*Math.pow(1+g,n)/(r-g),pvtv=tv/Math.pow(1+r,n);s=`PV of forecast cash flows: ₹${pv.toFixed(2)}\nPV of terminal value: ₹${pvtv.toFixed(2)}\nEstimated enterprise value: ₹${(pv+pvtv).toFixed(2)}`;break}
+case'paypal':{let a=num('amount'),r=num('rate')/100,f=num('fixed');s=`Estimated fee: ${(a*r+f).toFixed(2)}\nNet received: ${(a-a*r-f).toFixed(2)}\nAmount to charge to net ${a.toFixed(2)}: ${((a+f)/(1-r)).toFixed(2)}`;break}
+case'color':{let h=val('hex').replace('#','');if(!/^[0-9a-f]{6}$/i.test(h))throw Error('Enter a valid 6-digit HEX color.');let n=parseInt(h,16);s=`HEX: #${h.toUpperCase()}\nRGB: ${n>>16}, ${(n>>8)&255}, ${n&255}`;break}
+case'speed':{let factors={kmh:1,mph:1.609344,ms:3.6,knot:1.852};s=(num('amount')*factors[val('from')]/factors[val('to')]).toFixed(4)+' '+val('to');break}
+case'power':{let factors={w:1,kw:1000,hp:745.699872,mw:1e6};s=(num('amount')*factors[val('from')]/factors[val('to')]).toFixed(6)+' '+val('to');break}
+case'currency':{let a=num('amount'),from=val('from').toUpperCase(),to=val('to').toUpperCase();let r=await fetch(`https://open.er-api.com/v6/latest/${encodeURIComponent(from)}`).then(x=>x.json());if(!r.rates||!r.rates[to])throw Error('Rate unavailable. Check currency codes.');s=`${a} ${from} = ${(a*r.rates[to]).toFixed(4)} ${to}\nRate date: ${r.time_last_update_utc||'not supplied'}`;break}
+case'ifsc':{let code=val('ifsc').trim().toUpperCase();let r=await fetch('https://ifsc.razorpay.com/'+encodeURIComponent(code));if(!r.ok)throw Error('IFSC not found.');let d=await r.json();s=`Bank: ${d.BANK}\nBranch: ${d.BRANCH}\nAddress: ${d.ADDRESS}\nIFSC: ${d.IFSC}\nCity: ${d.CITY}\nDistrict: ${d.DISTRICT}\nState: ${d.STATE}`;break}
+case'ip':{let d=await fetch('https://ipapi.co/json/').then(x=>x.json());s=`IP: ${d.ip}\nCity: ${d.city}\nRegion: ${d.region}\nCountry: ${d.country_name}\nISP/Organisation: ${d.org}`;break}
+case'domainip':{let d=val('domain').trim().replace(/^https?:\/\//,'').split('/')[0];let r=await fetch('https://dns.google/resolve?name='+encodeURIComponent(d)+'&type=A').then(x=>x.json());s=(r.Answer||[]).map(x=>x.data).join('\n')||'No A records found.';break}
+case'domainage':{let d=val('domain').trim().replace(/^https?:\/\//,'').split('/')[0];let r=await fetch('https://rdap.org/domain/'+encodeURIComponent(d)).then(x=>x.json());let ev=r.events||[],e=ev.find(x=>x.eventAction==='registration');s=e?`Domain: ${d}\nRegistered: ${e.eventDate}\nApproximate age: ${((Date.now()-new Date(e.eventDate))/31557600000).toFixed(1)} years`:'Registration date not supplied by registry.';break}
+case'mic':{micStream=await navigator.mediaDevices.getUserMedia({audio:true});let ctx=new AudioContext(),src=ctx.createMediaStreamSource(micStream),an=ctx.createAnalyser();src.connect(an);an.fftSize=256;let data=new Uint8Array(an.frequencyBinCount);function tick(){an.getByteFrequencyData(data);let avg=data.reduce((a,b)=>a+b,0)/data.length;$('#meter').textContent='Microphone input level: '+avg.toFixed(1)+' / 255';raf=requestAnimationFrame(tick)}tick();s='Microphone is active. Speak to see the input level.';break}
+case'qr':{let file=$('#qrfile').files[0];if(!file)throw Error('Choose a QR image first.');await new Promise((resolve,reject)=>{let script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';script.onload=resolve;script.onerror=reject;document.head.append(script)});let img=new Image(),url=URL.createObjectURL(file);await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});let c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=img.width;c.height=img.height;ctx.drawImage(img,0,0);let im=ctx.getImageData(0,0,c.width,c.height),code=jsQR(im.data,im.width,im.height);URL.revokeObjectURL(url);s=code?code.data:'No QR code detected in this image.';break}
+}
+show(s);
+}catch(e){show('Error: '+(e.message||'Unable to complete this request. Check your internet connection and input.'))}
+});
+$('#stop')?.addEventListener('click',()=>{if(micStream)micStream.getTracks().forEach(x=>x.stop());if(raf)cancelAnimationFrame(raf);$('#meter').textContent='Microphone stopped.'});
+if(t[3]==='color'){$('#picker').oninput=()=>$('#hex').value=$('#picker').value;$('#hex').oninput=()=>{if(/^#[0-9a-f]{6}$/i.test($('#hex').value))$('#picker').value=$('#hex').value}}
+}
+</script></body></html>
